@@ -1,1 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Quiet Place · آيس كريم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== جميع الأنماط ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: #F3E8D3; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+        .ice-cream-card { max-width: 800px; width: 100%; background: #F3E8D3; border-radius: 48px; box-shadow: 0 20px 40px rgba(0,0,0,0.08); padding: 2rem 2.5rem 3rem; border: 1px solid rgba(146,183,117,0.2); position: relative; overflow: hidden; }
+        .ice-cream-card::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(146,183,117,0.15) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+        .ice-cream-card::after { content: ''; position: absolute; bottom: -40px; left: -40px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(146,183,117,0.10) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+        .brand { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; margin-bottom: 0.75rem; position: relative; z-index: 2; }
+        .quiet-place { font-size: 2.2rem; font-weight: 300; letter-spacing: 4px; color: #2c3e2b; text-transform: uppercase; background: #F3E8D3; padding-right: 0.5rem; }
+        .quiet-place span { font-weight: 600; color: #4a6b3a; }
+        .place-sub { font-size: 0.85rem; font-weight: 400; letter-spacing: 6px; color: #7a8f6a; background: #F3E8D3; padding: 0.2rem 1rem 0.2rem 0.5rem; border-left: 2px solid #92B775; }
+        .divider { width: 70px; height: 3px; background: #92B775; margin: 0.25rem 0 1.2rem 0; border-radius: 4px; position: relative; z-index: 2; }
+        .hero-title { font-size: 3.8rem; font-weight: 700; color: #2d4028; letter-spacing: 2px; line-height: 1.1; margin: 0.5rem 0; position: relative; z-index: 2; word-break: break-word; }
+        .hero-title i { color: #92B775; font-size: 2.8rem; margin-right: 10px; vertical-align: middle; }
+        .hero-title .ampersand { font-weight: 300; color: #92B775; font-size: 3.2rem; margin: 0 4px; }
+        .sweet-escape { font-size: 1.6rem; font-weight: 300; color: #4f6a41; letter-spacing: 3px; margin-top: 0.25rem; margin-bottom: 2.2rem; position: relative; z-index: 2; border-bottom: 1px dashed rgba(146,183,117,0.3); padding-bottom: 0.8rem; }
+        .sweet-escape i { color: #92B775; margin: 0 8px; }
+        .flavors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem 1rem; margin: 2rem 0 1.8rem; position: relative; z-index: 2; }
+        .flavor-item { background: rgba(255,255,255,0.5); backdrop-filter: blur(2px); padding: 1.2rem 0.8rem; border-radius: 60px 20px 20px 60px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.02); border: 1px solid rgba(146,183,117,0.25); transition: 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .flavor-item:hover { background: rgba(146,183,117,0.12); border-color: #92B775; transform: translateY(-3px); box-shadow: 0 8px 16px rgba(146,183,117,0.12); }
+        .flavor-item i { font-size: 1.8rem; color: #92B775; width: 2rem; }
+        .flavor-item span { font-weight: 500; color: #2d4028; font-size: 1.1rem; letter-spacing: 1px; }
+        .offer-tag { display: inline-block; background: #92B775; color: #F3E8D3; padding: 0.5rem 1.8rem; border-radius: 60px; font-weight: 600; font-size: 1rem; letter-spacing: 1.5px; margin: 0.5rem 0 1.2rem; box-shadow: 0 6px 14px rgba(146,183,117,0.25); position: relative; z-index: 2; }
+        .offer-tag i { margin-left: 8px; }
+        .cta-section { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 1.8rem; position: relative; z-index: 2; border-top: 1px solid rgba(146,183,117,0.2); padding-top: 1.8rem; }
+        .cta-button { background: #92B775; color: #F3E8D3; border: none; padding: 0; border-radius: 80px; font-weight: 600; font-size: 1.1rem; letter-spacing: 1.5px; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.2s ease; box-shadow: 0 6px 14px rgba(146,183,117,0.25); border: 1px solid rgba(255,255,255,0.2); overflow: hidden; position: relative; text-decoration: none; min-width: 180px; height: 54px; }
+        .cta-button .btn-content { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; padding: 0 2rem; background: transparent; z-index: 2; border-radius: 80px; }
+        .cta-button .btn-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 80px; opacity: 0.45; transition: 0.3s ease; z-index: 0; pointer-events: none; }
+        .cta-button .glow-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 80px; background: linear-gradient(135deg, rgba(146,183,117,0.85) 0%, rgba(146,183,117,0.3) 70%, rgba(146,183,117,0.1) 100%); pointer-events: none; z-index: 1; transition: 0.3s; }
+        .cta-button:hover .glow-overlay { background: linear-gradient(135deg, rgba(146,183,117,0.75) 0%, rgba(146,183,117,0.2) 70%, rgba(146,183,117,0.05) 100%); }
+        .cta-button:hover { transform: scale(1.02); box-shadow: 0 8px 20px rgba(146,183,117,0.35); }
+        .cta-button i { font-size: 1.2rem; color: #F3E8D3; position: relative; z-index: 2; }
+        .cta-button span { position: relative; z-index: 2; color: #F3E8D3; text-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        .small-note { color: #5e7350; font-size: 0.9rem; letter-spacing: 1px; font-weight: 300; display: flex; align-items: center; gap: 4px; }
+        .small-note i { color: #92B775; }
+        .products-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #F3E8D3; z-index: 9999; padding: 2rem 2.5rem; overflow-y: auto; flex-direction: column; }
+        .products-page.active { display: flex; }
+        .products-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.5rem; border-bottom: 2px solid #92B775; margin-bottom: 2rem; flex-wrap: wrap; }
+        .products-header h2 { font-size: 2.8rem; font-weight: 300; letter-spacing: 4px; color: #2d4028; }
+        .products-header h2 span { font-weight: 600; color: #4a6b3a; }
+        .close-products { background: transparent; border: none; font-size: 2.5rem; cursor: pointer; color: #4a6b3a; transition: 0.2s; padding: 0 1rem; }
+        .close-products:hover { color: #2d4028; transform: rotate(90deg); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2rem 1.5rem; width: 100%; padding: 1rem 0 3rem; }
+        .product-card { background: rgba(255,255,255,0.6); backdrop-filter: blur(4px); border-radius: 32px; padding: 1.5rem 1rem; border: 1px solid rgba(146,183,117,0.25); box-shadow: 0 8px 16px rgba(0,0,0,0.03); transition: 0.2s; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+        .product-card:hover { transform: translateY(-5px); border-color: #92B775; box-shadow: 0 12px 24px rgba(146,183,117,0.12); }
+        .product-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 24px; background: #e4dac8; border: 1px solid rgba(146,183,117,0.2); }
+        .product-card h3 { font-size: 1.3rem; font-weight: 500; color: #2d4028; margin-top: 0.2rem; }
+        .product-card .price { font-size: 1rem; color: #4f6a41; font-weight: 600; background: rgba(146,183,117,0.15); padding: 0.2rem 1.2rem; border-radius: 60px; }
+        .product-card .desc { font-size: 0.85rem; color: #5e7350; margin: 0.2rem 0; }
+        @media (max-width: 600px) { .ice-cream-card { padding: 1.8rem 1.5rem 2.2rem; border-radius: 32px; } .hero-title { font-size: 2.6rem; } .hero-title i { font-size: 2.2rem; } .quiet-place { font-size: 1.6rem; letter-spacing: 2px; } .sweet-escape { font-size: 1.2rem; } .flavors-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; } .flavor-item { border-radius: 40px 12px 12px 40px; padding: 0.9rem 0.4rem; } .flavor-item span { font-size: 0.95rem; } .cta-section { flex-direction: column; align-items: stretch; gap: 1rem; } .cta-button { justify-content: center; min-width: unset; width: 100%; } .small-note { justify-content: center; } .products-page { padding: 1.5rem; } .products-header h2 { font-size: 2rem; } }
+        @media (max-width: 420px) { .hero-title { font-size: 2.2rem; } .flavors-grid { grid-template-columns: 1fr 1fr; } .brand { flex-direction: column; align-items: flex-start; gap: 0.3rem; } .place-sub { border-left: none; padding-left: 0; padding-right: 0; letter-spacing: 3px; } }
+        .footer-note { margin-top: 2.5rem; font-size: 0.75rem; letter-spacing: 3px; color: #b0c7a0; text-align: left; border-top: 1px solid rgba(146,183,117,0.1); padding-top: 1.2rem; position: relative; z-index: 2; }
+    </style>
+</head>
+<body>
 
+    <div class="ice-cream-card" id="mainCard">
+        <div class="brand">
+            <div class="quiet-place"><span>Quiet</span> Place</div>
+            <div class="place-sub"><i class="fas fa-ice-cream" style="margin-left: 6px; color: #92B775;"></i> منذ ٢٠٢٤</div>
+        </div>
+        <div class="divider"></div>
+        <div class="hero-title"><i class="fas fa-ice-cream"></i> ICECREAM <span class="ampersand">&</span> DESSERTS</div>
+        <div class="sweet-escape"><i class="fas fa-circle" style="font-size: 0.5rem; vertical-align: middle;"></i> A sweet escape <i class="fas fa-circle" style="font-size: 0.5rem; vertical-align: middle;"></i></div>
+        <div class="flavors-grid">
+            <div class="flavor-item"><i class="fas fa-seedling"></i><span>بستاشيو</span></div>
+            <div class="flavor-item"><i class="fas fa-berry"></i><span>توت بري</span></div>
+            <div class="flavor-item"><i class="fas fa-chocolate"></i><span>شوكولاتة</span></div>
+            <div class="flavor-item"><i class="fas fa-coconut"></i><span>جوز الهند</span></div>
+        </div>
+        <div class="offer-tag"><i class="fas fa-star"></i> تشكيلة الصيف <i class="fas fa-star"></i></div>
+
+        <div class="cta-section">
+            <button class="cta-button" id="showProductsBtn">
+                <img src="img/img1.jpg" alt="ice cream background" class="btn-bg-img" id="btnBgImg" />
+                <div class="glow-overlay"></div>
+                <span class="btn-content"><i class="fas fa-list-ul"></i><span>عرض كل المنتجات</span></span>
+            </button>
+            <div class="small-note"><i class="fas fa-mug-saucer"></i> <span>حلويات باردة · ١٠ نكهات</span> <i class="fas fa-ice-cream" style="margin-left: 6px;"></i></div>
+        </div>
+        <div class="footer-note"><i class="fas fa-circle" style="color: #92B775; font-size: 0.4rem; vertical-align: middle;"></i> <span style="margin: 0 6px;">Quiet Place · ICE CREAM</span> <i class="fas fa-circle" style="color: #92B775; font-size: 0.4rem; vertical-align: middle;"></i></div>
+    </div>
+
+    <!-- ===== صفحة المنتجات ===== -->
+    <div class="products-page" id="productsPage">
+        <div class="products-header">
+            <h2><span>🍨</span> جميع المنتجات</h2>
+            <button class="close-products" id="closeProductsBtn">&times;</button>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <script>
+        (function() {
+            // ========================================
+            // 🍦 قائمة المنتجات - تستخدم مسار img/
+            // الصور في مجلد img: img1.jpg, img2.jpg ...
+            // ========================================
+            const products = [
+                { name: "بستاشيو فرح",    price: "٧.٥٠ ر.س", desc: "كريمة فستق حقيقي مع قطع",    img: "img1" },
+                { name: "توت بري بري",     price: "٨.٠٠ ر.س", desc: "توت طازج و سوربيه",          img: "img2" },
+                { name: "شوكولاتة غنية",   price: "٩.٠٠ ر.س", desc: "شوكولاتة بلجيكية داكنة",    img: "img3" },
+                { name: "جوز الهند",       price: "٧.٠٠ ر.س", desc: "نكهة استوائية كريمية",      img: "img4" },
+                { name: "مانجو استوائي",   price: "٨.٥٠ ر.س", desc: "مانجو طازج مع لمحة ليمون", img: "img5" },
+                { name: "فراولة الحديقة",  price: "٧.٧٥ ر.س", desc: "فراولة عضوية مع كريمة",    img: "img6" }
+            ];
+
+            const mainCard = document.getElementById('mainCard');
+            const productsPage = document.getElementById('productsPage');
+            const productsGrid = document.getElementById('productsGrid');
+            const showBtn = document.getElementById('showProductsBtn');
+            const closeBtn = document.getElementById('closeProductsBtn');
+
+            function renderProducts() {
+                productsGrid.innerHTML = '';
+                products.forEach((p) => {
+                    // ✅ المسار الصحيح لمجلد img في GitHub
+                    const imgPath = `img/${p.img}.jpg`;
+                    
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <img src="${imgPath}" alt="${p.name}" loading="lazy" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div style="display:none; color:#999; font-size:0.8rem;">⚠️ صورة غير متوفرة</div>
+                        <h3>${p.name}</h3>
+                        <div class="price">${p.price}</div>
+                        <div class="desc">${p.desc}</div>
+                    `;
+                    productsGrid.appendChild(card);
+                });
+            }
+
+            function openProductsPage() {
+                renderProducts();
+                productsPage.classList.add('active');
+                mainCard.style.display = 'none';
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeProductsPage() {
+                productsPage.classList.remove('active');
+                mainCard.style.display = 'block';
+                document.body.style.overflow = '';
+            }
+
+            showBtn.addEventListener('click', openProductsPage);
+            closeBtn.addEventListener('click', closeProductsPage);
+            productsPage.addEventListener('click', function(e) {
+                if (e.target === productsPage) closeProductsPage();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && productsPage.classList.contains('active')) {
+                    closeProductsPage();
+                }
+            });
+
+            // صورة الزر
+            const btnImg = document.getElementById('btnBgImg');
+            if (btnImg) {
+                btnImg.src = 'img/img1.jpg';
+                btnImg.onerror = function() { 
+                    this.style.display = 'none'; 
+                };
+            }
+        })();
+    </script>
+</body>
+  </html>
