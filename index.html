@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -347,18 +347,24 @@
             color: #92B775;
         }
 
-        /* ---- السعر ---- */
+        /* ---- السعر - إصلاح التنسيق RTL ---- */
         .card-price {
             font-size: 1.2rem;
             font-weight: 700;
             color: #4a6b3a;
             margin-top: 2px;
+            direction: ltr;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
         }
 
-        .card-price small {
+        .card-price .currency {
             font-weight: 400;
             font-size: 0.7rem;
             color: #8a9a7a;
+            margin-right: 2px;
         }
 
         /* ---- زر داخل البطاقة ---- */
@@ -389,7 +395,7 @@
         }
 
         /* ============================================================
-           صفحة تفاصيل المنتج المنبثقة (بأسلوب الملف الثاني)
+           صفحة تفاصيل المنتج المنبثقة
            ============================================================ */
         .detail-overlay {
             display: none;
@@ -475,17 +481,24 @@
             margin-bottom: 0.3rem;
         }
 
+        /* ---- سعر التفاصيل - إصلاح RTL ---- */
         .detail-modal .detail-price {
             font-size: 1.5rem;
             font-weight: 700;
             color: #4a6b3a;
             margin-bottom: 1rem;
+            direction: ltr;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
         }
 
-        .detail-modal .detail-price small {
+        .detail-modal .detail-price .currency {
             font-weight: 400;
             font-size: 0.8rem;
             color: #8a9a7a;
+            margin-right: 4px;
         }
 
         .detail-modal .detail-desc {
@@ -668,6 +681,18 @@
             background: rgba(146, 183, 117, 0.08);
             border-radius: 16px;
             text-align: center;
+            direction: ltr;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .wholesale-box .total-price .currency {
+            font-weight: 400;
+            font-size: 1rem;
+            color: #8a9a7a;
         }
 
         .wholesale-box .total-price span {
@@ -1086,6 +1111,13 @@
         .mt-2 {
             margin-top: 2rem;
         }
+
+        /* إصلاح RTL للأسعار - إضافة هذه القاعدة */
+        .price-number {
+            direction: ltr;
+            display: inline-block;
+            unicode-bidi: bidi-override;
+        }
     </style>
 </head>
 
@@ -1171,7 +1203,7 @@
     </div>
 
     <!-- ==========================================================
-    صفحة تفاصيل المنتج المنبثقة (بأسلوب الملف الثاني)
+    صفحة تفاصيل المنتج المنبثقة
     ========================================================== -->
     <div class="detail-overlay" id="detailOverlay">
         <div class="detail-modal">
@@ -1180,7 +1212,11 @@
                 <img src="" alt="صورة المنتج" id="detailImg" />
             </div>
             <h2 class="detail-name" id="detailName">اسم المنتج</h2>
-            <div class="detail-price" id="detailPrice">٠.٠٠ ر.س <small>لكل كوب</small></div>
+            <div class="detail-price" id="detailPrice">
+                <span class="price-number">٠.٠٠</span>
+                <span class="currency">ج.س</span>
+                <small>لكل كوب</small>
+            </div>
             <p class="detail-desc" id="detailDesc">وصف المنتج</p>
             <div class="detail-slogan"><i class="fas fa-ice-cream"></i> لحظة حلوة – استمتع بكل ملعقة <i class="fas fa-ice-cream"></i></div>
             <div class="detail-actions">
@@ -1206,7 +1242,11 @@
             <p class="sub">اختر الكمية واحصل على خصم تدريجي</p>
             <label for="wholesaleQty">الكمية:</label>
             <select id="wholesaleQty"></select>
-            <div class="total-price">السعر التقريبي: <span id="wholesaleTotal">٠.٠٠</span> ر.س</div>
+            <div class="total-price">
+                السعر التقريبي:
+                <span id="wholesaleTotal">٠.٠٠</span>
+                <span class="currency">ج.س</span>
+            </div>
             <button class="btn btn-confirm" id="wholesaleConfirm"><i class="fab fa-whatsapp"></i> إرسال الطلب</button>
             <button class="btn btn-close-modal" id="wholesaleClose">إلغاء</button>
         </div>
@@ -1251,31 +1291,32 @@
             //  2.  البيانات - مخزنة محلياً
             // ============================================================
             const STORAGE_KEY = 'quiet_place_products_v2';
+            const CURRENCY = 'ج.س';
 
             const defaultProducts = [
-                { id: 1, name: "بستاشيو فرح", price: "٧.٥٠ ر.س", desc: "كريمة فستق حقيقي مع قطع", img: "img1",
+                { id: 1, name: "بستاشيو فرح", price: "7.50", desc: "كريمة فستق حقيقي مع قطع", img: "img1",
                     category: "صيفي" },
-                { id: 2, name: "توت بري بري", price: "٨.٠٠ ر.س", desc: "توت طازج و سوربيه", img: "img2",
+                { id: 2, name: "توت بري بري", price: "8.00", desc: "توت طازج و سوربيه", img: "img2",
                     category: "صيفي" },
-                { id: 3, name: "شوكولاتة غنية", price: "٩.٠٠ ر.س", desc: "شوكولاتة بلجيكية داكنة", img: "img3",
+                { id: 3, name: "شوكولاتة غنية", price: "9.00", desc: "شوكولاتة بلجيكية داكنة", img: "img3",
                     category: "كلاسيك" },
-                { id: 4, name: "جوز الهند", price: "٧.٠٠ ر.س", desc: "نكهة استوائية كريمية", img: "img4",
+                { id: 4, name: "جوز الهند", price: "7.00", desc: "نكهة استوائية كريمية", img: "img4",
                     category: "صيفي" },
-                { id: 5, name: "مانجو استوائي", price: "٨.٥٠ ر.س", desc: "مانجو طازج مع لمحة ليمون", img: "img5",
+                { id: 5, name: "مانجو استوائي", price: "8.50", desc: "مانجو طازج مع لمحة ليمون", img: "img5",
                     category: "جديد" },
-                { id: 6, name: "فراولة الحديقة", price: "٧.٧٥ ر.س", desc: "فراولة عضوية مع كريمة", img: "img6",
+                { id: 6, name: "فراولة الحديقة", price: "7.75", desc: "فراولة عضوية مع كريمة", img: "img6",
                     category: "كلاسيك" },
-                { id: 7, name: "كراميل مالح", price: "٨.٢٥ ر.س", desc: "كراميل غني مع لمسة ملح بحري", img: "img7",
+                { id: 7, name: "كراميل مالح", price: "8.25", desc: "كراميل غني مع لمسة ملح بحري", img: "img7",
                     category: "جديد" },
-                { id: 8, name: "فانيليا مدغشقر", price: "٦.٥٠ ر.س", desc: "فانيليا طبيعية من مدغشقر", img: "img8",
+                { id: 8, name: "فانيليا مدغشقر", price: "6.50", desc: "فانيليا طبيعية من مدغشقر", img: "img8",
                     category: "كلاسيك" },
-                { id: 9, name: "شوكولاتة بالنعناع", price: "٨.٧٥ ر.س", desc: "نعناع طازج مع قطع شوكولاتة", img: "img9",
+                { id: 9, name: "شوكولاتة بالنعناع", price: "8.75", desc: "نعناع طازج مع قطع شوكولاتة", img: "img9",
                     category: "جديد" },
-                { id: 10, name: "ليمون بالنعناع", price: "٧.٢٥ ر.س", desc: "سوربيه ليمون منعش مع نعناع", img: "img10",
+                { id: 10, name: "ليمون بالنعناع", price: "7.25", desc: "سوربيه ليمون منعش مع نعناع", img: "img10",
                     category: "صيفي" }
             ];
 
-            // بيانات الجملة (مأخوذة من الملف الثاني)
+            // بيانات الجملة (الخصومات)
             const wholesaleData = {
                 "5": 0.95,
                 "10": 0.90,
@@ -1283,7 +1324,7 @@
                 "50": 0.80
             };
 
-            const whatsappNumber = "YOUR_WHATSAPP_LINK"; // استبدل بالرقم النهائي
+            const whatsappNumber = "YOUR_WHATSAPP_LINK";
             const mapLink = "https://maps.app.goo.gl/e1tJd1Evo27q1GoL8?g_st=ac";
 
             let products = loadProducts();
@@ -1304,7 +1345,54 @@
             }
 
             // ============================================================
-            //  3.  عناصر DOM
+            //  3.  دوال مساعدة للأسعار والعملة
+            // ============================================================
+
+            /**
+             * تنسيق السعر للعرض - إصلاح RTL
+             * السعر يظهر كرقم مع العملة بجانبه
+             */
+            function formatPrice(price) {
+                // إذا كان السعر يحتوي على عملة بالفعل، استخرج الرقم
+                let numStr = price.toString().replace(/[^0-9.]/g, '');
+                if (numStr === '') numStr = '0';
+                const num = parseFloat(numStr);
+                if (isNaN(num)) return '٠.٠٠';
+                return num.toFixed(2);
+            }
+
+            /**
+             * عرض السعر بتنسيق RTL مع العملة الموحدة
+             */
+            function displayPrice(price) {
+                const formatted = formatPrice(price);
+                return `<span class="price-number">${formatted}</span> <span class="currency">ج.س</span>`;
+            }
+
+            /**
+             * استخراج القيمة الرقمية من السعر
+             */
+            function extractPriceNumber(price) {
+                const numStr = price.toString().replace(/[^0-9.]/g, '');
+                return parseFloat(numStr) || 0;
+            }
+
+            /**
+             * حساب نسبة الخصم بشكل احترافي (تقريب)
+             */
+            function calculateDiscount(originalPrice, discountedPrice) {
+                if (originalPrice <= 0) return 0;
+                const discount = ((originalPrice - discountedPrice) / originalPrice) * 100;
+                // تقريب إلى أقرب رقم مناسب
+                if (discount < 0) return 0;
+                if (discount >= 1) {
+                    return Math.round(discount);
+                }
+                return Math.round(discount * 10) / 10;
+            }
+
+            // ============================================================
+            //  4.  عناصر DOM
             // ============================================================
             const summerGrid = document.getElementById('summerGrid');
             const popularGrid = document.getElementById('popularGrid');
@@ -1315,7 +1403,6 @@
             const closeModalBtn = document.getElementById('closeModalBtn');
             const productsOverlay = document.getElementById('productsOverlay');
 
-            // عناصر صفحة التفاصيل
             const detailOverlay = document.getElementById('detailOverlay');
             const closeDetailBtn = document.getElementById('closeDetailBtn');
             const detailImg = document.getElementById('detailImg');
@@ -1326,7 +1413,6 @@
             const detailWholesaleBtn = document.getElementById('detailWholesaleBtn');
             const detailMapBtn = document.getElementById('detailMapBtn');
 
-            // عناصر نافذة الجملة
             const wholesaleModal = document.getElementById('wholesaleModal');
             const wholesaleQty = document.getElementById('wholesaleQty');
             const wholesaleTotal = document.getElementById('wholesaleTotal');
@@ -1346,7 +1432,7 @@
             let wholesaleProductId = null;
 
             // ============================================================
-            //  4.  دوال إنشاء البطاقات
+            //  5.  دوال إنشاء البطاقات
             // ============================================================
 
             function createCard(product, badge = null) {
@@ -1383,9 +1469,10 @@
                     <span><i class="fas fa-clock"></i> ${Math.floor(Math.random() * 30) + 1} دقيقة</span>
                 `;
 
+                // سعر البطاقة - إصلاح RTL
                 const price = document.createElement('div');
                 price.className = 'card-price';
-                price.innerHTML = `${product.price} <small>لكل كوب</small>`;
+                price.innerHTML = displayPrice(product.price);
 
                 body.appendChild(title);
                 body.appendChild(meta);
@@ -1425,7 +1512,7 @@
             }
 
             // ============================================================
-            //  5.  دوال العرض
+            //  6.  دوال العرض
             // ============================================================
 
             function renderSections() {
@@ -1457,28 +1544,41 @@
             }
 
             // ============================================================
-            //  6.  صفحة تفاصيل المنتج (بأسلوب الملف الثاني)
+            //  7.  صفحة تفاصيل المنتج - إصلاح الصورة والتنسيق
             // ============================================================
 
             function openDetail(product) {
                 currentDetailProduct = product;
                 const imgPath = `img/${product.img}.jpg`;
+
+                // إصلاح عرض الصورة في صفحة التفاصيل
                 detailImg.src = imgPath;
                 detailImg.alt = product.name;
-                detailImg.onerror = function() { this.style.display = 'none'; };
+                detailImg.style.display = 'block';
+                detailImg.onerror = function() {
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML +=
+                        '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#999;font-size:1.5rem;">📷</div>';
+                };
+
                 detailName.textContent = product.name;
-                detailPrice.innerHTML = `${product.price} <small>لكل كوب</small>`;
+
+                // إصلاح عرض السعر في التفاصيل
+                detailPrice.innerHTML = `
+                    <span class="price-number">${formatPrice(product.price)}</span>
+                    <span class="currency">ج.س</span>
+                    <small>لكل كوب</small>
+                `;
+
                 detailDesc.textContent = product.desc;
 
                 // رابط واتساب
-                const msg = `مرحباً، أرغب في طلب منتج: ${product.name} (السعر: ${product.price})`;
+                const priceNum = extractPriceNumber(product.price);
+                const msg = `مرحباً، أرغب في طلب منتج: ${product.name} (السعر: ${priceNum.toFixed(2)} ج.س)`;
                 const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
                 detailOrderBtn.href = url;
 
-                // رابط الخريطة
                 detailMapBtn.href = mapLink;
-
-                // تخزين ID المنتج لزر الجملة
                 detailWholesaleBtn.dataset.productId = product.id;
 
                 detailOverlay.classList.add('active');
@@ -1503,7 +1603,7 @@
             });
 
             // ============================================================
-            //  7.  نافذة الجملة
+            //  8.  نافذة الجملة - إصلاح حساب السعر
             // ============================================================
 
             function openWholesale(productId) {
@@ -1530,6 +1630,9 @@
                 wholesaleModal.classList.add('active');
             }
 
+            /**
+             * إصلاح حساب السعر الإجمالي - يعمل بشكل صحيح
+             */
             function updateWholesaleTotal(product) {
                 const qty = parseInt(wholesaleQty.value) || 1;
                 let discount = 1;
@@ -1539,13 +1642,18 @@
                         discount = wholesaleData[k];
                     }
                 }
-                // استخراج السعر الرقمي من النص
-                const priceNum = parseFloat(product.price.replace(/[^0-9.]/g, ''));
+
+                const priceNum = extractPriceNumber(product.price);
                 const total = priceNum * qty * discount;
-                wholesaleTotal.textContent = total.toFixed(2);
+
+                // تخزين البيانات للاستخدام في الإرسال
                 wholesaleTotal.dataset.total = total.toFixed(2);
                 wholesaleTotal.dataset.discount = discount;
                 wholesaleTotal.dataset.qty = qty;
+                wholesaleTotal.dataset.pricePerUnit = priceNum;
+
+                // عرض السعر الإجمالي
+                wholesaleTotal.textContent = total.toFixed(2);
             }
 
             function closeWholesale() {
@@ -1563,22 +1671,38 @@
                 if (pid) openWholesale(pid);
             });
 
+            /**
+             * إصلاح رسالة الطلب - تحتوي على السعر الصحيح والخصم المحسوب
+             */
             wholesaleConfirm.addEventListener('click', function() {
                 if (wholesaleProductId === null) return;
                 const product = products.find(p => p.id === wholesaleProductId);
                 if (!product) return;
+
                 const qty = parseInt(wholesaleQty.value) || 1;
                 const total = parseFloat(wholesaleTotal.dataset.total) || 0;
                 const discount = parseFloat(wholesaleTotal.dataset.discount) || 1;
+                const pricePerUnit = parseFloat(wholesaleTotal.dataset.pricePerUnit) || 0;
+
+                // حساب نسبة الخصم بشكل احترافي (تقريب)
+                const originalTotal = pricePerUnit * qty;
+                const discountPercent = calculateDiscount(originalTotal, total);
+
+                let discountText = '';
+                if (discount < 1) {
+                    discountText = ` (الخصم: ${discountPercent}%)`;
+                }
+
                 const msg =
-                `مرحباً، أرغب في طلب بالجملة:\nالمنتج: ${product.name}\nالكمية: ${qty}\nالسعر الإجمالي: ${total.toFixed(2)} ر.س (الخصم: ${(1-discount)*100}%)\n\nالرجاء تأكيد الطلب.`;
+                    `مرحباً، أرغب في طلب بالجملة:\nالمنتج: ${product.name}\nالكمية: ${qty}\nالسعر الإجمالي: ${total.toFixed(2)} ج.س${discountText}\n\nالرجاء تأكيد الطلب.`;
+
                 const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
                 window.open(url, '_blank');
                 closeWholesale();
             });
 
             // ============================================================
-            //  8.  فتح / إغلاق صفحة المنتجات (كل المنتجات)
+            //  9.  فتح / إغلاق صفحة المنتجات
             // ============================================================
 
             function openProductsModal() {
@@ -1605,7 +1729,7 @@
             });
 
             // ============================================================
-            //  9.  المصادقة (Firebase)
+            //  10.  المصادقة (Firebase)
             // ============================================================
 
             function updateUIForUser(user) {
@@ -1642,8 +1766,11 @@
             });
 
             // ============================================================
-            //  10.  لوحة التحكم
+            //  11.  لوحة التحكم - إضافة إدارة التصنيفات
             // ============================================================
+
+            // تخزين التصنيفات
+            let categories = ['صيفي', 'كلاسيك', 'جديد'];
 
             adminBtn.addEventListener('click', function() {
                 if (!currentUser) {
@@ -1662,14 +1789,38 @@
                     <hr>
                 `;
 
+                // إدارة التصنيفات
+                html += `
+                    <div style="margin-bottom:1.5rem;padding:1rem;background:rgba(146,183,117,0.08);border-radius:16px;">
+                        <h4 style="color:#2c3e2b;margin-bottom:0.5rem;"><i class="fas fa-tags"></i> إدارة التصنيفات</h4>
+                        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+                            ${categories.map(cat => `
+                                <span style="background:#e8f0e0;padding:0.2rem 0.8rem;border-radius:20px;font-size:0.8rem;display:inline-flex;align-items:center;gap:0.4rem;">
+                                    ${cat}
+                                    <button class="remove-category" data-category="${cat}" style="background:transparent;border:none;color:#c47a7a;cursor:pointer;font-weight:700;">×</button>
+                                </span>
+                            `).join('')}
+                        </div>
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <input type="text" id="newCategoryInput" placeholder="تصنيف جديد" style="flex:1;padding:0.4rem 0.8rem;border-radius:20px;border:1px solid #c4d4b4;background:white;">
+                            <button id="addCategoryBtn" style="padding:0.4rem 1rem;border-radius:20px;border:none;background:#92B775;color:white;cursor:pointer;">إضافة</button>
+                        </div>
+                    </div>
+                `;
+
                 products.forEach((p, index) => {
+                    // خيارات التصنيفات
+                    const catOptions = categories.map(cat =>
+                        `<option value="${cat}" ${p.category === cat ? 'selected' : ''}>${cat}</option>`
+                    ).join('');
+
                     html += `
                         <div class="product-edit" data-index="${index}">
                             <label>الاسم</label>
                             <input type="text" class="p-name" value="${p.name}" placeholder="اسم المنتج">
 
-                            <label>السعر</label>
-                            <input type="text" class="p-price" value="${p.price}" placeholder="مثال: ٧.٥٠ ر.س">
+                            <label>السعر (رقم فقط)</label>
+                            <input type="text" class="p-price" value="${p.price}" placeholder="مثال: 7.50">
 
                             <label>الوصف</label>
                             <textarea class="p-desc" rows="2">${p.desc}</textarea>
@@ -1679,7 +1830,9 @@
                             <div class="img-hint">📁 اكتب اسم الملف فقط (مثل: <strong>img7</strong>)</div>
 
                             <label>التصنيف</label>
-                            <input type="text" class="p-category" value="${p.category || 'عام'}" placeholder="مثال: صيفي">
+                            <select class="p-category">
+                                ${catOptions}
+                            </select>
 
                             <button class="btn-delete" data-id="${p.id}"><i class="fas fa-trash"></i> حذف</button>
                         </div>
@@ -1696,19 +1849,61 @@
 
                 adminPanel.innerHTML = html;
 
+                // إغلاق
                 document.getElementById('closeAdminBtn').addEventListener('click', function() {
                     adminOverlay.classList.remove('active');
                 });
 
+                // إضافة تصنيف جديد
+                document.getElementById('addCategoryBtn').addEventListener('click', function() {
+                    const input = document.getElementById('newCategoryInput');
+                    const newCat = input.value.trim();
+                    if (newCat && !categories.includes(newCat)) {
+                        categories.push(newCat);
+                        // إعادة فتح لوحة التحكم لتحديث القائمة
+                        adminOverlay.classList.remove('active');
+                        openAdminPanel();
+                        showToast(`✅ تم إضافة التصنيف "${newCat}"`);
+                    } else if (categories.includes(newCat)) {
+                        showToast('⚠️ هذا التصنيف موجود بالفعل');
+                    } else {
+                        showToast('⚠️ الرجاء إدخال اسم تصنيف');
+                    }
+                });
+
+                // حذف تصنيف
+                document.querySelectorAll('.remove-category').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const cat = this.dataset.category;
+                        if (categories.length <= 1) {
+                            showToast('⚠️ لا يمكن حذف التصنيف الوحيد المتبقي');
+                            return;
+                        }
+                        // التحقق من عدم وجود منتجات بهذا التصنيف
+                        const hasProducts = products.some(p => p.category === cat);
+                        if (hasProducts) {
+                            showToast(`⚠️ لا يمكن حذف التصنيف "${cat}" لأنه مستخدم بواسطة منتجات`);
+                            return;
+                        }
+                        if (confirm(`هل تريد حذف التصنيف "${cat}"؟`)) {
+                            categories = categories.filter(c => c !== cat);
+                            adminOverlay.classList.remove('active');
+                            openAdminPanel();
+                            showToast(`✅ تم حذف التصنيف "${cat}"`);
+                        }
+                    });
+                });
+
+                // إضافة منتج
                 document.getElementById('addProductBtn').addEventListener('click', function() {
                     const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
                     products.push({
                         id: newId,
                         name: 'منتج جديد',
-                        price: '٠.٠٠ ر.س',
+                        price: '0.00',
                         desc: 'وصف المنتج',
                         img: 'img1',
-                        category: 'عام'
+                        category: categories[0] || 'عام'
                     });
                     saveProducts();
                     adminOverlay.classList.remove('active');
@@ -1717,6 +1912,7 @@
                     showToast('✅ تم الإضافة');
                 });
 
+                // حذف منتج
                 document.querySelectorAll('.btn-delete').forEach(btn => {
                     btn.addEventListener('click', function() {
                         const id = parseInt(this.dataset.id);
@@ -1731,6 +1927,7 @@
                     });
                 });
 
+                // حفظ التغييرات
                 document.getElementById('saveAdminBtn').addEventListener('click', function() {
                     const edits = document.querySelectorAll('.product-edit');
                     const newProducts = [];
@@ -1741,7 +1938,7 @@
                         const price = div.querySelector('.p-price').value.trim();
                         const desc = div.querySelector('.p-desc').value.trim();
                         const img = div.querySelector('.p-img').value.trim();
-                        const category = div.querySelector('.p-category').value.trim() || 'عام';
+                        const category = div.querySelector('.p-category').value || 'عام';
 
                         if (!name || !price || !desc || !img) {
                             showToast(`⚠️ المنتج ${idx+1} يحتوي على حقول فارغة`);
@@ -1749,8 +1946,23 @@
                             return;
                         }
 
+                        // التحقق من صحة السعر
+                        const priceNum = parseFloat(price.replace(/[^0-9.]/g, ''));
+                        if (isNaN(priceNum) || priceNum < 0) {
+                            showToast(`⚠️ سعر المنتج ${idx+1} غير صحيح`);
+                            valid = false;
+                            return;
+                        }
+
                         const id = parseInt(div.querySelector('.btn-delete').dataset.id);
-                        newProducts.push({ id, name, price, desc, img, category });
+                        newProducts.push({
+                            id,
+                            name,
+                            price: priceNum.toFixed(2),
+                            desc,
+                            img,
+                            category
+                        });
                     });
 
                     if (valid && newProducts.length > 0) {
@@ -1764,7 +1976,7 @@
             }
 
             // ============================================================
-            //  11.  الإشعارات
+            //  12.  الإشعارات
             // ============================================================
             let toastTimeout;
 
@@ -1778,7 +1990,7 @@
             }
 
             // ============================================================
-            //  12. التشغيل الأولي
+            //  13. التشغيل الأولي
             // ============================================================
             renderSections();
 
