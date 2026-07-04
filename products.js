@@ -109,7 +109,7 @@ const DEFAULT_PRODUCTS = [
 const STORAGE_KEY = 'quiet_place_products';
 const CURRENCY = 'ج.س';
 
-// ✅ تم تحديث رقم واتساب إلى الرقم المطلوب
+// ✅ الرقم الصحيح لواتساب
 const WHATSAPP_NUMBER = '249900787241';
 
 const MAP_LINK = 'https://maps.app.goo.gl/e1tJd1Evo27q1GoL8?g_st=ac';
